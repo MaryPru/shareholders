@@ -1,0 +1,255 @@
+.wrapper {
+  background: #fff;
+  border-radius: 16px;
+  padding: 32px;
+}
+
+.title {
+  font-size: 22px;
+  font-weight: 600;
+  margin-bottom: 48px;
+  text-align: left;
+  @media (max-width: 580px) {
+    font-size: 18px;
+    margin-bottom: 16px;
+  }
+}
+
+.content {
+  display: flex;
+  gap: 32px;
+
+  @media (max-width: 1220px) {
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+  @media (max-width: 730px) {
+    gap: 16px;
+  }
+}
+
+.table {
+  flex: 1 1 734px;
+  margin-top: -24px;
+  @media (max-width: 1220px) {
+    flex: 1;
+    margin-top: 0;
+    margin-bottom: 50px;
+    width: 100%;
+  }
+  @media (max-width: 730px) {
+    border-bottom: 1px solid #17233914;
+    margin-bottom: 0;
+  }
+
+  &__date {
+    color: #454F61;
+    font-size: 14px;
+    font-weight: 350;
+    margin-top: 12px;
+    text-align: left;
+    padding-left: 16px;
+    @media (max-width: 580px) {
+      margin-top: 12px;
+    }
+    @media (max-width: 350px) {
+      font-size: 12px;
+    }
+  }
+
+  .ant-table-thead > tr > th {
+    background: #172339;
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 24px 16px;
+    border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  }
+
+  .ant-table-cell {
+    background: #17233914;
+    color: #172339;
+    font-size: 14px;
+    font-weight: 600;
+    padding: 16px;
+    border: 1px solid #17233914 !important;
+
+    &:last-child {
+      font-weight: 400;
+    }
+
+    @media (max-width: 350px) {
+      font-size: 12px;
+    }
+
+    &:before {
+      background: transparent !important;
+    }
+  }
+
+  .ant-table-container {
+    overflow: hidden;
+    border-radius: 16px;
+  }
+}
+
+.chart {
+  flex: 1;
+  min-height: 300px;
+  position: relative;
+  min-width: 620px;
+  width: 600px;
+  height: 350px;
+
+  @media (max-width: 730px) {
+    min-width: 550px;
+    width: 550px;
+    height: 580px;
+    padding-bottom: 160px;
+  }
+
+  &:after {
+    width: 610px;
+    height: 350px;
+    background: transparent;
+    border: 1px solid #17233929;
+    position: absolute;
+    top: -24px;
+    left: 0;
+    content: '';
+    border-radius: 16px;
+    pointer-events: none;
+
+    @media (max-width: 730px) {
+      width: 330px;
+      height: 550px;
+      transform: translateX(-50%);
+      top: 0;
+      left: 50%;
+    }
+    @media (max-width: 350px) {
+      width: 300px;
+    }
+  }
+
+  .recharts-layer.recharts-pie {
+    transform: translate(-142px, -40px);
+    @media (max-width: 730px) {
+      transform: translate(0px, -16px);
+    }
+  }
+
+  .recharts-default-tooltip {
+    border-radius: 8px;
+    background-color: white !important;
+    transform: translate(-150px, -100px);
+    padding: 8px 16px !important;
+    border: 0 !important;
+    position: relative;
+    font-size: 14px;
+
+    &:after {
+      content: '';
+      width: 12px;
+      height: 12px;
+      background: white;
+      position: absolute;
+      bottom: -6px;
+      transform: translateX(-50%) rotate(45deg);
+      left: 50%;
+      z-index: 3;
+    }
+
+    @media (max-width: 580px) {
+      font-size: 10px;
+      padding: 5px !important;
+      transform: translate(-80px, -50px);
+    }
+  }
+
+  .recharts-tooltip-wrapper {
+    z-index: 4;
+  }
+
+  .recharts-pie-sector {
+    cursor: pointer;
+  }
+
+  .recharts-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 32px;
+    width: 100%;
+  }
+
+  .recharts-legend-wrapper {
+    left: unset !important;
+    bottom: unset !important;
+    right: 48px;
+    top: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: end;
+    pointer-events: none;
+    z-index: 1;
+
+    @media (max-width: 730px) {
+      left: 50% !important;
+      bottom: 32px !important;
+      right: unset;
+      top: unset;
+      display: block;
+      width: 330px !important;
+      transform: translateX(-50%);
+    }
+    @media (max-width: 350px) {
+      width: 300px !important;
+    }
+  }
+
+  .recharts-surface {
+    position: relative;
+    z-index: 2;
+  }
+
+  .recharts-legend-item {
+    display: flex !important;
+    align-items: center;
+    border-bottom: 1px solid #17233929;
+    padding-bottom: 8px;
+    font-size: 16px;
+    gap: 18px;
+    white-space: nowrap;
+    @media (max-width: 350px) {
+      font-size: 12px;
+    }
+
+    svg {
+      width: 10px;
+    }
+  }
+
+  .recharts-default-legend {
+    display: flex;
+    align-items: start;
+    flex-direction: column;
+    width: 220px;
+    gap: 8px;
+    @media (max-width: 730px) {
+      width: 330px;
+      padding: 0 34px !important;
+    }
+  }
+
+  .recharts-responsive-container {
+    @media (max-width: 1220px) {
+      min-height: 540px;
+    }
+    @media (max-width: 730px) {
+      min-height: 450px;
+    }
+  }
+}
+
